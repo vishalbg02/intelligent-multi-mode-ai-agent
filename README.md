@@ -214,14 +214,13 @@ Open <http://localhost:8501>. First RAG query will trigger a one-time download (
 
 ## 📸 Screenshots
 
-Place screenshots in `assets/` and reference them here:
+| Welcome & hero | Multi-chat sidebar |
+|---|---|
+| ![Hero](assets/screenshot_hero.png) | ![Chats](assets/screenshot_chats.png) |
 
-```
-![Hero & Dashboard](assets/screenshot_hero.png)
-![Multi-chat sidebar](assets/screenshot_chats.png)
-![Web Source cards](assets/screenshot_web.png)
-![RAG retrieval debug](assets/screenshot_rag.png)
-```
+| Web Search with Perplexity-style source cards | RAG with retrieval debug |
+|---|---|
+| ![Web](assets/screenshot_web.png) | ![RAG](assets/screenshot_rag.png) |
 
 ---
 
