@@ -19,6 +19,8 @@ from datetime import datetime
 
 import streamlit as st
 
+from memory.extractor import extract_with
+
 MEMORY_STATE_KEY = "user_memory"
 
 
@@ -132,25 +134,11 @@ def _clean_value(text: str) -> str:
 def extract_facts(text: str) -> dict[str, str]:
     """Return `{key: value}` for every personal fact found in `text`.
 
-    Multiple patterns can fire on the same input. Last-write-wins for a key.
+    Delegates to ``memory.extractor`` which splits the message into clauses
+    before applying patterns — preventing a single greedy match (e.g. for
+    ``my name is ...``) from swallowing the next clause's content.
     """
-    if not text or not text.strip():
-        return {}
-    out: dict[str, str] = {}
-    for pattern, key_template in _EXTRACTORS:
-        for m in pattern.finditer(text):
-            groups = m.groups()
-            if not groups:
-                continue
-            # Value is the LAST group, key may interpolate earlier groups.
-            value = _clean_value(groups[-1])
-            if not value:
-                continue
-            key = key_template
-            for i, g in enumerate(groups[:-1], start=1):
-                key = key.replace(f"${i}", g.lower().strip())
-            out[key.lower()] = value
-    return out
+    return extract_with(text, _EXTRACTORS, _clean_value)
 
 
 # ---------------------------------------------------------------------------
